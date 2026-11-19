@@ -22,7 +22,7 @@
 			"skills": ["goal-sloc"]
 		},
 		{
-			"source": "trailofbits/skills",
+			"source": "motlin/trailofbits-skills",
 			"skills": ["review-walkthrough"]
 		}
 	],
