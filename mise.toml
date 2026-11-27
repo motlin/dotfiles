@@ -1,6 +1,5 @@
-# Tools for developing the dotfiles repo, and bun for building Collie under git-clones.
+# Tools for developing the dotfiles repo.
 [tools]
-bun = "1.4.2"
 just = "1.58.0"
 node = "24.21.0"
 python = "3.15.0"
