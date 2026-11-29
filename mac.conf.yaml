@@ -23,6 +23,10 @@
       ~/.1password/agent.sock:
           path: ~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock
           ignore-missing: true
+      # The Claude plugin and Codex both launch `1password-mcp` from PATH, but the app doesn't put it there.
+      ~/.local/bin/1password-mcp:
+          path: /Applications/1Password.app/Contents/MacOS/1password-mcp
+          ignore-missing: true
       ~/.alias.local:
           path: alias.mac
       ~/.config/1Password/ssh/agent.toml:
