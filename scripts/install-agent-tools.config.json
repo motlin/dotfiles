@@ -28,11 +28,6 @@
 	],
 	"claudeMarketplaces": [
 		{
-			"name": "caveman",
-			"source": "motlin/caveman",
-			"plugins": ["caveman"]
-		},
-		{
 			"name": "claude-reflect-marketplace",
 			"source": "bayramannakov/claude-reflect",
 			"plugins": ["claude-reflect"]
@@ -41,11 +36,6 @@
 			"name": "glebis-skills",
 			"source": "glebis/claude-skills",
 			"plugins": ["daydream"]
-		},
-		{
-			"name": "mattpocock",
-			"source": "mattpocock/skills",
-			"plugins": ["mattpocock-skills"]
 		},
 		{
 			"name": "workflowy-gtd",
