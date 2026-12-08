@@ -19,6 +19,7 @@ class InstallClaudeSkillsTest(unittest.TestCase):
             fake_npx.write_text(f'#!/bin/sh\necho "$*" >> "{log_path}"\n')
             fake_npx.chmod(0o755)
             environment = dict(os.environ, PATH=f"{directory}:{os.environ['PATH']}")
+            environment.pop("DOTFILES_INSTALL_MISE_TOOLS", None)
 
             subprocess.run(
                 ["bash", "-c", f'source "{INSTALL_SCRIPT}" && install_claude_skills'],
@@ -39,6 +40,34 @@ class InstallClaudeSkillsTest(unittest.TestCase):
                     "--yes skills add motlin/trailofbits-skills --global --agent claude-code "
                     "--skill review-walkthrough --yes",
                     "--yes skills update --global --yes",
+                ],
+            )
+
+    def test_runs_npx_on_the_mise_node_when_the_profile_installs_mise_tools(self):
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = pathlib.Path(directory, "npx.log")
+            node_bin = pathlib.Path(directory, "mise-node", "bin")
+            node_bin.mkdir(parents=True)
+            write_fake_command(node_bin, "npx", f'echo "$*" >> "{log_path}"')
+            write_fake_command(
+                directory,
+                "mise",
+                f'[ "$*" = "--cd {INSTALL_SCRIPT.parent} where node" ] && echo "{node_bin.parent}"',
+            )
+            write_fake_command(directory, "npx", "exit 1")
+            environment = dict(
+                os.environ,
+                PATH=f"{directory}:{os.environ['PATH']}",
+                DOTFILES_INSTALL_MISE_TOOLS="true",
+            )
+
+            run_sourced("install_shared_skills", environment)
+
+            self.assertEqual(
+                log_path.read_text().splitlines(),
+                [
+                    "--yes skills add trailofbits/skills-curated --global --agent codex "
+                    "--skill humanizer skill-extractor --yes",
                 ],
             )
 

@@ -94,8 +94,19 @@ function install_motlin_codex_plugins() {
     )
 }
 
+# ./install puts Homebrew ahead of mise on PATH, and Homebrew's node breaks while brew upgrades its libraries.
+# Restricted profiles have no mise node and keep the npx on PATH.
+function run_npx() {
+    if [[ "${DOTFILES_INSTALL_MISE_TOOLS:-}" == true ]]; then
+        # mise exec keeps Homebrew first when the mise directories are already on PATH.
+        PATH="$(mise --cd "${BASEDIR}" where node)/bin:${PATH}" npx "$@"
+    else
+        npx "$@"
+    fi
+}
+
 function install_shared_skills() {
-    npx --yes skills add "trailofbits/skills-curated" \
+    run_npx --yes skills add "trailofbits/skills-curated" \
         --global \
         --agent codex \
         --skill humanizer skill-extractor \
@@ -108,7 +119,7 @@ function install_claude_skills() {
 
     while IFS=$'\t' read -r source skills; do
         # shellcheck disable=SC2086 # skills is a space-separated list
-        npx --yes skills add "${source}" \
+        run_npx --yes skills add "${source}" \
             --global \
             --agent claude-code \
             --skill ${skills} \
@@ -118,7 +129,7 @@ function install_claude_skills() {
             "${BASEDIR}/install-agent-tools.config.json"
     )
 
-    npx --yes skills update --global --yes
+    run_npx --yes skills update --global --yes
 }
 
 function install_github_stack_tools() {
