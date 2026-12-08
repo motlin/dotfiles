@@ -12,7 +12,7 @@ usage() {
 # -p prompts for the share's password.
 set_time_machine() {
     local url="$1"
-    if ! sudo tmutil destinationinfo 2>/dev/null | grep -qF "${url}"; then
+    if ! grep -qF "${url}" <<<"$(sudo tmutil destinationinfo 2>/dev/null)"; then
         sudo tmutil setdestination -a -p "${url}"
     fi
     sudo defaults write /Library/Preferences/com.apple.TimeMachine RequiresACPower -bool true

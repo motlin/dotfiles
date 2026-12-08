@@ -139,7 +139,7 @@ function install_github_stack_tools() {
     export GH_HOST
 
     # --force would reinstall on every run; gh extension upgrade handles updates.
-    if ! gh extension list | grep --quiet 'github/gh-stack'; then
+    if ! grep --quiet 'github/gh-stack' <<<"$(gh extension list)"; then
         gh extension install github/gh-stack
     fi
 
